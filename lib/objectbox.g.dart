@@ -20,25 +20,25 @@ export 'package:objectbox/objectbox.dart'; // so that callers only have to impor
 
 final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(1, 6270532533113354477),
+    id: const obx_int.IdUid(1, 8419237702265612425),
     name: 'TaskModel',
-    lastPropertyId: const obx_int.IdUid(3, 3322239362449420379),
+    lastPropertyId: const obx_int.IdUid(3, 7191197210430681077),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 6996317670226984347),
+        id: const obx_int.IdUid(1, 8583865615511034915),
         name: 'id',
         type: 6,
         flags: 1,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 4405094629987068460),
+        id: const obx_int.IdUid(2, 7557678193323386403),
         name: 'title',
         type: 9,
         flags: 0,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(3, 3322239362449420379),
+        id: const obx_int.IdUid(3, 7191197210430681077),
         name: 'isDone',
         type: 1,
         flags: 0,
@@ -92,7 +92,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
     // Typically, this is done with `dart run build_runner build`.
     generatorVersion: obx_int.GeneratorVersion.v2025_12_16,
     entities: _entities,
-    lastEntityId: const obx_int.IdUid(1, 6270532533113354477),
+    lastEntityId: const obx_int.IdUid(1, 8419237702265612425),
     lastIndexId: const obx_int.IdUid(0, 0),
     lastRelationId: const obx_int.IdUid(0, 0),
     lastSequenceId: const obx_int.IdUid(0, 0),

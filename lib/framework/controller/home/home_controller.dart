@@ -1,8 +1,8 @@
 import 'package:di_practice/framework/di/injectors.dart';
+import 'package:di_practice/framework/repository/contract/task_contract.dart';
 import 'package:di_practice/framework/repository/task/task_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:di_practice/objectbox.g.dart';
 import 'package:injectable/injectable.dart';
 
 final homeProviderController = ChangeNotifierProvider((ref) {
@@ -11,45 +11,40 @@ final homeProviderController = ChangeNotifierProvider((ref) {
 
 @injectable
 class HomeController extends ChangeNotifier {
-  final Box<TaskModel> taskBox;
+  final TaskContract taskContractObj;
 
-  HomeController(this.taskBox);
+  HomeController(this.taskContractObj);
 
   List<TaskModel> allTasks = [];
   bool isCompleted = false;
 
-  void toggleSwitch(){
+  void toggleSwitch() {
     isCompleted = !isCompleted;
     notifyListeners();
   }
 
-  void resetSwitch(){
+  void resetSwitch() {
     isCompleted = false;
     notifyListeners();
   }
 
   void getAllTasks() async {
-    allTasks = await taskBox.getAllAsync();
+    allTasks = await taskContractObj.getAll(allTasks);
     notifyListeners();
   }
 
   void deleteTasks(int id) async {
-    await taskBox.removeAsync(id);
+    await taskContractObj.deleteTask(id);
     getAllTasks();
   }
 
   void updateTasks(int id, String title, bool isDone) async {
-    TaskModel? taskObj = await taskBox.getAsync(id);
-    if (taskObj != null) {
-      taskObj.isDone = isDone;
-      taskObj.title = title;
-      await taskBox.putAsync(taskObj);
-    }
+    await taskContractObj.updateTask(id, title, isDone);
     getAllTasks();
   }
 
   void addTasks(TaskModel obj) async {
-    await taskBox.putAsync(obj);
+    await taskContractObj.addTask(obj);
     getAllTasks();
   }
 }

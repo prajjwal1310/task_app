@@ -11,6 +11,10 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:di_practice/framework/controller/home/home_controller.dart'
     as _i217;
+import 'package:di_practice/framework/repository/contract/task_contract.dart'
+    as _i721;
+import 'package:di_practice/framework/repository/repository/task_repository.dart'
+    as _i577;
 import 'package:di_practice/framework/repository/task/task_model.dart' as _i68;
 import 'package:di_practice/framework/utils/objectbox_setup/objectbox_setup.dart'
     as _i250;
@@ -33,8 +37,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i927.Box<_i68.TaskModel>>(
       () => objectBoxModule.taskBox(gh<_i927.Store>()),
     );
+    gh.lazySingleton<_i721.TaskContract>(
+      () => _i577.TaskRepository(gh<_i927.Box<_i68.TaskModel>>()),
+    );
     gh.factory<_i217.HomeController>(
-      () => _i217.HomeController(gh<_i927.Box<_i68.TaskModel>>()),
+      () => _i217.HomeController(gh<_i721.TaskContract>()),
     );
     return this;
   }

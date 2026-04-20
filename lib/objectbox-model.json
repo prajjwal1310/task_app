@@ -4,23 +4,23 @@
   "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
   "entities": [
     {
-      "id": "1:6270532533113354477",
-      "lastPropertyId": "3:3322239362449420379",
+      "id": "1:8419237702265612425",
+      "lastPropertyId": "3:7191197210430681077",
       "name": "TaskModel",
       "properties": [
         {
-          "id": "1:6996317670226984347",
+          "id": "1:8583865615511034915",
           "name": "id",
           "type": 6,
           "flags": 1
         },
         {
-          "id": "2:4405094629987068460",
+          "id": "2:7557678193323386403",
           "name": "title",
           "type": 9
         },
         {
-          "id": "3:3322239362449420379",
+          "id": "3:7191197210430681077",
           "name": "isDone",
           "type": 1
         }
@@ -28,7 +28,7 @@
       "relations": []
     }
   ],
-  "lastEntityId": "1:6270532533113354477",
+  "lastEntityId": "1:8419237702265612425",
   "lastIndexId": "0:0",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
